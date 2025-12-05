@@ -1,0 +1,19 @@
+ Checkbox(value: ischecked, 
+                
+                   onChanged: (newbool){
+                    setState(() {
+                      ischecked=newbool;
+                    });
+                   }),
+
+
+                    final User? user=AuthServices().currentUser;
+
+  Future <void>signout()
+  async{
+    await AuthServices().signout;
+  }
+
+  Future<void> signInWithEmailAndPassword() async{
+
+}
