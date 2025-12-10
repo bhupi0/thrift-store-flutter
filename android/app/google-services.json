@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "933549477466",
+    "project_id": "thrift-store-884e3",
+    "storage_bucket": "thrift-store-884e3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:933549477466:android:c208c4cd76a5d5f83d1263",
+        "android_client_info": {
+          "package_name": "com.example.thriftnepal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYV2DTjKbAaMD-ZjLbRgqqVc6Ltlq5zts"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

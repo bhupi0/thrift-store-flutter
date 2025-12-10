@@ -1,9 +1,52 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:thriftnepal/models/auth_services.dart';
+import 'package:thriftnepal/view/homepage.dart';
 import 'package:thriftnepal/view/register.dart';
 
-class Login extends StatelessWidget {
+class Login extends StatefulWidget {
   const Login({super.key});
+
+  @override
+  State<Login> createState() => _LoginState();
+}
+
+class _LoginState extends State<Login> {
+TextEditingController Email=TextEditingController();
+TextEditingController Password=TextEditingController();
+ 
+ @override
+  void dispose(){
+    Email.dispose();
+    Password.dispose(); 
+    super.dispose();
+  }
+//signin 
+void signin()async{
+  try {
+    await authservices.value.signIn(Email: Email.text, Password: Password.text);
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text("Login Successful!")),
+
+   
+  );
+
+ gotohome(context);
+
+  } on FirebaseAuthException catch (e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text("Login failed!")),
+  );
+  }
+}
+
+gotohome(BuildContext context){
+Navigator.push(context, MaterialPageRoute(builder: (context)=>Homepage()));
+}
+
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +58,7 @@ class Login extends StatelessWidget {
 
             Text("Welcome Back",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),),
           TextField(
+            controller: Email,
             decoration: InputDecoration(
               border: OutlineInputBorder(),
               prefixIcon: Icon(Icons.email),
@@ -27,6 +71,7 @@ class Login extends StatelessWidget {
             height: 10,
           ),
            TextField(
+            controller: Password,
             decoration: InputDecoration(
               border: OutlineInputBorder(),
               prefixIcon: Icon(Icons.lock),
@@ -46,7 +91,7 @@ class Login extends StatelessWidget {
           SizedBox(
             height: 10,
           ),
-          ElevatedButton(onPressed: (){},
+          ElevatedButton(onPressed: ( ()=>signin()) ,
           style: ElevatedButton.styleFrom(
            // padding: EdgeInsetsGeometry.fromLTRB(170, 15, 200, 20),
             backgroundColor: const Color.fromARGB(255, 204, 84, 50),

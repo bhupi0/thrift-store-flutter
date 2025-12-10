@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-//import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 ValueNotifier<AuthServices> authservices=ValueNotifier(AuthServices());
 
@@ -13,11 +13,12 @@ class AuthServices
     required String Email,
     required String Password,
   }) async{
-    return await firebaseAuth.signInWithEmailAndPassword(email: Email, password: Password);
+    return await firebaseAuth.signInWithEmailAndPassword(email: Email, password: Password,);
   }
  Future <UserCredential> createAccount({
     required String Email,
     required String Password,
+    
   }) async{
     return await firebaseAuth.createUserWithEmailAndPassword(email: Email, password: Password);
   }
